@@ -68,6 +68,44 @@ class SeoController extends Controller
             ['loc' => $domain.'/cookies', 'changefreq' => 'yearly', 'lastmod' => '2026-08-17'],
         ];
 
+        $micrositeSlugs = [
+            'admin-time-saving',
+            'ai-without-jargon',
+            'booking-automation',
+            'business-problem-plan',
+            'calendar-scheduling',
+            'care-home-admin',
+            'charity-operations',
+            'church-admin',
+            'content-creation',
+            'daily-reports',
+            'email-automation',
+            'financial-pulse',
+            'follow-up-automation',
+            'human-checked-ai',
+            'invoice-reminders',
+            'lead-capture-crm',
+            'missed-enquiries',
+            'onboarding-automation',
+            'paperwork-automation',
+            'payment-chasing',
+            'quote-follow-ups',
+            'quotes-and-enquiries',
+            'reporting-visibility',
+            'small-business-automation',
+            'spreadsheets-not-talking',
+            'startup-operations',
+            'stripe-invoices',
+            'too-much-admin',
+            'tools-that-dont-connect',
+            'volunteer-coordination',
+        ];
+        foreach ($micrositeSlugs as $slug) {
+            if (is_dir(public_path($slug))) {
+                $urls[] = ['loc' => $domain.'/'.$slug.'/', 'changefreq' => 'monthly', 'lastmod' => '2026-11-29'];
+            }
+        }
+
         if (config('features.social')) {
             $urls[] = ['loc' => $domain.'/live-proof', 'changefreq' => 'weekly', 'lastmod' => '2026-10-26'];
         }

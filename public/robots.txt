@@ -15,3 +15,4 @@ Crawl-delay: 1
 
 # Sitemap
 Sitemap: https://nowsorted.co.uk/sitemap.xml
+Sitemap: https://nowsorted.co.uk/sitemap-nowsorted-microsites-30.xml
