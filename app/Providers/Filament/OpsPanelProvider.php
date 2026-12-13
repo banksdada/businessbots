@@ -48,6 +48,8 @@ class OpsPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                // Global_test #3: challenge enrolled admins with TOTP.
+                \PragmaRX\Google2FALaravel\Middleware::class,
             ]);
     }
 }

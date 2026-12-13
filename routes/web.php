@@ -9,6 +9,7 @@ use App\Http\Controllers\MarketingController;
 use App\Http\Controllers\ProblemRequestController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\TwoFactorSetupController;
 use App\Http\Controllers\VoiceNoteController;
 use App\Livewire\Leads\LeadTable;
 use App\Livewire\Onboarding\Wizard as OnboardingWizard;
@@ -100,6 +101,12 @@ Route::post('/stripe/webhook', [StripeWebhookController::class, 'handleWebhook']
 | brand-new user can finish setup before ever seeing a paywall.
 |--------------------------------------------------------------------------
 */
+// Admin 2FA enrolment (global_test.md #3) — login required, is_admin enforced in the controller.
+Route::middleware('auth')->group(function () {
+    Route::get('/2fa/setup', [TwoFactorSetupController::class, 'show'])->name('two-factor.setup');
+    Route::post('/2fa/setup', [TwoFactorSetupController::class, 'store'])->name('two-factor.store');
+});
+
 Route::middleware(['auth', 'business.onboarded', 'subscribed'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/settings', [DashboardController::class, 'settings'])->name('settings');

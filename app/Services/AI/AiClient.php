@@ -2,7 +2,9 @@
 
 namespace App\Services\AI;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class AiClient
 {
@@ -15,6 +17,20 @@ class AiClient
      */
     public function chat(array $messages, float $temperature = 0.7, int $maxTokens = 300): string
     {
+        // Daily spend cap (global_test.md #1): hard-stop + owner alert.
+        $cap = (int) config('ai.daily_cap', 1000);
+        if ($cap > 0) {
+            $key = 'ai:chat:daily:'.now()->toDateString();
+            $count = Cache::increment($key);
+            if ($count === 1) {
+                Cache::expire($key, now()->endOfDay());
+            }
+            if ($count > $cap) {
+                Log::error('[ALERT] AI daily cap reached', ['cap' => $cap, 'model' => config('ai.model')]);
+                throw new \RuntimeException("AI daily cap reached ({$cap}/day). Try again tomorrow.");
+            }
+        }
+
         $model = config('ai.model', 'gpt-4o-mini');
 
         $response = Http::withToken(config('ai.api_key'))

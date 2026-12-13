@@ -16,6 +16,9 @@ return [
 
     'timeout_seconds' => (int) env('AI_TIMEOUT_SECONDS', 15),
 
+    // Daily spend cap for chat completions (global_test.md #1). 0 = no cap.
+    'daily_cap' => (int) env('AI_DAILY_CAP', 1000),
+
     // Voice notes — "speak your problem" on the advice form.
     //
     // Default is the browser's Web Speech API: it runs on the client, costs
