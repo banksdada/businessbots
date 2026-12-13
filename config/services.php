@@ -153,4 +153,10 @@ return [
         'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
     ],
 
+    // Cloudflare Turnstile for public forms (global_test.md #4). Empty = off.
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
 ];

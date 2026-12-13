@@ -27,6 +27,7 @@
                 @enderror
             </div>
 
+            @include('partials.turnstile')
             <button type="submit" class="btn-primary w-full py-3">
                 Email me a login link
             </button>

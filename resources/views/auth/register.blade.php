@@ -47,6 +47,7 @@
                 @enderror
             </div>
 
+            @include('partials.turnstile')
             <button type="submit" class="btn-primary w-full py-3">
                 Create account
             </button>

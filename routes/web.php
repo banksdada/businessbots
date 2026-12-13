@@ -28,7 +28,7 @@ Route::get('/demo', [MarketingController::class, 'demo'])->name('marketing.demo'
 
 // "Email us" as a form, so it works without a mail app on the visitor's device.
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
-Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,10')->name('contact.send');
+Route::post('/contact', [ContactController::class, 'send'])->middleware(['throttle:5,10', 'turnstile'])->name('contact.send');
 
 // Quick guide for new users – simple static HTML page
 if (! defined('USAGE_GUIDE_PATH')) {
