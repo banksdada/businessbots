@@ -27,6 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
 
             // --- Multi-tenancy: every resource below is automatically scoped to
             // whichever Business is currently selected in the tenant switcher.
@@ -53,6 +54,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                // Global_test #3: challenge enrolled admins with TOTP.
+                \PragmaRX\Google2FALaravel\Middleware::class,
             ]);
     }
 }

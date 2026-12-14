@@ -21,6 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'business.onboarded' => \App\Http\Middleware\EnsureBusinessOnboarded::class,
             'subscribed' => \App\Http\Middleware\EnsureSubscribed::class,
+            'turnstile' => \App\Http\Middleware\VerifyTurnstile::class,
+        ]);
+
+        // Global_test MED: security headers + admin maintenance modes on every web response.
+        $middleware->web(append: [
+            \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\MaintenanceMode::class,
         ]);
 
         // Stripe's webhook is called by an external service with no session or

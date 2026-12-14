@@ -41,6 +41,7 @@
                 @error('message') <p class="field-error">{{ $message }}</p> @enderror
             </div>
 
+            @include('partials.turnstile')
             <button type="submit" class="btn-primary w-full py-3">Send message</button>
         </form>
     </section>
