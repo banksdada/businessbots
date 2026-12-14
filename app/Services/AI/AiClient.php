@@ -21,10 +21,10 @@ class AiClient
         $cap = (int) config('ai.daily_cap', 1000);
         if ($cap > 0) {
             $key = 'ai:chat:daily:'.now()->toDateString();
-            $count = Cache::increment($key);
-            if ($count === 1) {
-                Cache::expire($key, now()->endOfDay());
-            }
+            // Cache::expire() is unavailable on the array store
+            // (tests) — get+put with TTL works on every store.
+            $count = (int) Cache::get($key, 0) + 1;
+            Cache::put($key, $count, now()->endOfDay());
             if ($count > $cap) {
                 Log::error('[ALERT] AI daily cap reached', ['cap' => $cap, 'model' => config('ai.model')]);
                 throw new \RuntimeException("AI daily cap reached ({$cap}/day). Try again tomorrow.");

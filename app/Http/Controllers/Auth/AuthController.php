@@ -57,10 +57,11 @@ class AuthController extends Controller
         }
         RateLimiter::hit($ipKey, 600);
         Cache::put($emailKey, 1, now()->addMinutes(10));
-        $sentToday = Cache::increment($dailyKey);
-        if ($sentToday === 1) {
-            Cache::expire($dailyKey, now()->endOfDay());
-        }
+        // NOTE: Cache::expire() is not available on every store (array in
+        // tests) — get+put with TTL works everywhere. Small race is fine
+        // for a daily cap.
+        $sentToday = (int) Cache::get($dailyKey, 0) + 1;
+        Cache::put($dailyKey, $sentToday, now()->endOfDay());
 
         $user = User::where('email', $email)->first();
 
